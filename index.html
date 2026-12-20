@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fleet Shift Portal | بوابة تسجيل المناوبات</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <h1 data-i18n="title">Driver Zone & Shift Portal</h1>
+        <button id="langToggle" type="button" class="btn-secondary">العربية</button>
+      </div>
+      <p data-i18n="subtitle">Select your preferred zone and daily shift to register on the fleet roster.</p>
+    </header>
+
+    <form id="registrationForm" novalidate>
+      <div class="form-group">
+        <label for="fullName" data-i18n="fullNameLabel">Full Name</label>
+        <input type="text" id="fullName" name="fullName" placeholder="e.g. Tariq Al-Mansoor" required />
+        <small class="error" id="fullNameError"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="nationalId" data-i18n="idLabel">ID / Iqama Number (10 digits)</label>
+        <input type="text" id="nationalId" name="nationalId" maxlength="10" inputmode="numeric" placeholder="2XXXXXXXXX" required />
+        <small class="error" id="idError"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="mobile" data-i18n="mobileLabel">Mobile Number (05XXXXXXXX)</label>
+        <input type="tel" id="mobile" name="mobile" maxlength="10" inputmode="tel" placeholder="05XXXXXXXX" required />
+        <small class="error" id="mobileError"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="zone" data-i18n="zoneLabel">Preferred Zone</label>
+        <select id="zone" name="zone" required>
+          <option value="" data-i18n="selectZone">-- Select Zone --</option>
+          <option value="Zone A - North">Zone A - North / المنطقة أ - شمال</option>
+          <option value="Zone B - Central">Zone B - Central / المنطقة ب - وسط</option>
+          <option value="Zone C - East">Zone C - East / المنطقة ج - شرق</option>
+          <option value="Zone D - South">Zone D - South / المنطقة د - جنوب</option>
+        </select>
+        <small class="error" id="zoneError"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="shift" data-i18n="shiftLabel">Daily Shift</label>
+        <select id="shift" name="shift" required>
+          <option value="" data-i18n="selectShift">-- Select Shift --</option>
+          <option value="Morning (09:00 - 13:00)">Morning (09:00 - 13:00)</option>
+          <option value="Peak (13:00 - 20:00)">Peak (13:00 - 20:00)</option>
+          <option value="Evening (20:00 - 00:00)">Evening (20:00 - 00:00)</option>
+        </select>
+        <small class="error" id="shiftError"></small>
+      </div>
+
+      <button type="submit" id="submitBtn" class="btn-primary" data-i18n="submitBtn">Submit Registration</button>
+    </form>
+
+    <div id="statusBox" class="status-box hidden"></div>
+    <a id="whatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp hidden" data-i18n="whatsappBtn">
+      Send Confirmation via WhatsApp
+    </a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
